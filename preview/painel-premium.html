@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Preview Painel Premium</title>
+  <style>
+    :root{
+      --bg:#060b11; --panel:#0f1720; --line:#1f2d3a; --text:#f5fbff; --muted:#8ba0b2; --accent:#26c6da; --accent2:#4fd1c5; --warn:#ffb347; --danger:#ff5c7a; --ok:#4cd964;
+    }
+    *{box-sizing:border-box} body{margin:0;font-family:'Segoe UI',Roboto,Arial,sans-serif;background:radial-gradient(circle at top left,#132135 0%,var(--bg) 60%,#03070b 100%);color:var(--text);height:100vh;overflow:hidden}
+    .shell{display:grid;grid-template-rows:auto 1fr auto;height:100%}
+    header{display:flex;justify-content:space-between;align-items:center;padding:20px 28px;background:linear-gradient(90deg,rgba(255,255,255,.06),rgba(255,255,255,.02));border-bottom:1px solid rgba(255,255,255,.08)}
+    .brand{font-size:26px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase}
+    .brand .dot{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--accent);margin-right:10px;box-shadow:0 0 12px var(--accent)}
+    .clock{font-size:44px;font-weight:700;letter-spacing:1px}
+    .stats{display:flex;gap:18px;align-items:center}
+    .stat{min-width:180px;padding:12px 16px;border:1px solid rgba(255,255,255,.08);border-radius:16px;background:rgba(255,255,255,.04);backdrop-filter:blur(8px)}
+    .stat .label{font-size:12px;text-transform:uppercase;letter-spacing:1.4px;color:var(--muted)}
+    .stat .value{font-size:32px;font-weight:800;margin-top:4px}
+    .stat.a{color:#6dd3ff}.stat.b{color:#ffcf6b}.stat.c{color:#b88cff}
+    main{padding:20px 24px 8px;overflow:hidden}
+    table{width:100%;border-collapse:collapse;font-size:18px;background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.06);border-radius:18px;overflow:hidden}
+    th{padding:12px 14px;text-align:left;font-size:12px;letter-spacing:1.4px;text-transform:uppercase;color:var(--muted);background:rgba(255,255,255,.04);border-bottom:1px solid rgba(255,255,255,.08)}
+    td{padding:14px;border-bottom:1px solid rgba(255,255,255,.05)}
+    tr:hover{background:rgba(38,198,218,.08)}
+    .status{display:inline-flex;align-items:center;gap:8px;padding:6px 10px;border-radius:999px;background:rgba(255,255,255,.08)}
+    .priority{display:inline-block;padding:4px 10px;border-radius:999px;font-weight:700;color:#061018}
+    .sla{font-weight:700}.sla.ok{color:var(--ok)}.sla.late{color:var(--danger)}.sla.run{color:#f5f7fa}
+    .empty{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;text-align:center;padding:40px}
+    .empty .icon{width:120px;height:120px;border-radius:28px;border:1px solid rgba(38,198,218,.35);background:linear-gradient(135deg,rgba(38,198,218,.16),rgba(79,209,197,.06));display:grid;place-items:center;margin-bottom:20px;box-shadow:0 0 40px rgba(38,198,218,.18)}
+    .empty h1{font-size:32px;margin:0 0 8px}
+    .empty p{font-size:18px;color:var(--muted);margin:0 0 16px}
+    .pulse{display:inline-flex;align-items:center;gap:10px;font-size:14px;letter-spacing:1.4px;color:#8be8ff;text-transform:uppercase}
+    .pulse .dot{width:12px;height:12px;border-radius:50%;background:var(--accent);animation:pulse 1.2s infinite;box-shadow:0 0 16px var(--accent)}
+    @keyframes pulse{0%,100%{transform:scale(.8);opacity:.6}50%{transform:scale(1.15);opacity:1}}
+    footer{padding:12px 28px 14px;color:var(--muted);font-size:13px;display:flex;justify-content:space-between;align-items:center;border-top:1px solid rgba(255,255,255,.06)}
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header>
+      <div class="brand"><span class="dot"></span>GLPI TV</div>
+      <div class="clock">13:42:18</div>
+      <div class="stats">
+        <div class="stat a"><div class="label">Abertos no dia</div><div class="value">24</div></div>
+        <div class="stat b"><div class="label">Pendentes</div><div class="value">8</div></div>
+        <div class="stat c"><div class="label">Planejados</div><div class="value">3</div></div>
+      </div>
+    </header>
+    <main>
+      <div class="empty">
+        <div class="icon">📺</div>
+        <h1>Monitoramento em tempo real</h1>
+        <p>Não há chamados abertos no momento</p>
+        <div class="pulse"><span class="dot"></span>Operação estável • aguardando novos chamados</div>
+      </div>
+    </main>
+    <footer>
+      <span>Visual de demonstração</span>
+      <span>Atualizado em tempo real</span>
+    </footer>
+  </div>
+</body>
+</html>
