@@ -34,13 +34,13 @@ $ent_in = implode(',', array_map('intval', $entities));
 
 function gestao_row($sql) {
     global $DB;
-    $res = $DB->doQuery($sql);
+    $res = $DB->query($sql);
     return $res ? $DB->fetchAssoc($res) : [];
 }
 
 function gestao_rows_by_key($sql, $key) {
     global $DB;
-    $res = $DB->doQuery($sql);
+    $res = $DB->query($sql);
     $out = [];
     if ($res) {
         while ($row = $DB->fetchAssoc($res)) {
@@ -125,7 +125,7 @@ $vol_series = [
     'total' => ['abertos' => gestao_zero_serie($series_len), 'resolvidos' => gestao_zero_serie($series_len)],
 ];
 
-$res = $DB->doQuery("
+$res = $DB->query("
     SELECT
         DAY(t.date) AS dia,
         CASE
@@ -217,7 +217,7 @@ $sla = gestao_rows_by_key("
 
 // ---- 5) Chamados por categoria (todas, da mais para a menos selecionada) ----
 $categorias = [];
-$res = $DB->doQuery("
+$res = $DB->query("
     SELECT
         COALESCE(cat.name, 'Sem categoria') AS categoria,
         COUNT(t.id) AS total

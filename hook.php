@@ -20,7 +20,7 @@ function plugin_painel_install() {
             UNIQUE KEY `config_key` (`config_key`)
         ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci";
 
-        $DB->doQuery($query);
+        $DB->query($query);
 
         // Valores padrao:
         // entities vazio  = usa as entidades ativas do usuario logado
@@ -64,7 +64,7 @@ function plugin_painel_uninstall() {
     $table = 'glpi_plugin_painel_configs';
 
     if ($DB->tableExists($table)) {
-        $DB->doQuery("DROP TABLE `$table`");
+        $DB->query("DROP TABLE `$table`");
     }
 
     return true;
