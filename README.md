@@ -4,7 +4,9 @@ Dois paineis em tela cheia para exibicao em TV/monitor na sala de TI, compativei
 com GLPI 10 e sem dependencias de CDN (HTML + CSS + JavaScript puro).
 
 ## Painel de Chamados
-Chamados abertos em tempo real, paginado (5 por vez, com rotacao automatica entre paginas).
+<img width="1912" height="859" alt="Group 3" src="https://github.com/user-attachments/assets/61039bd7-7d48-4a70-adbd-ee67adb605fb" />
+
+- Chamados abertos em tempo real, paginado (5 por vez, com rotacao automatica entre paginas).
 - Contador de chamados abertos + chamados de hoje (com seta hoje vs. ontem)
 - Relogio em tempo real
 - Tabela de chamados: ID, status, titulo, tecnico(s), requerente(s), localizacao, prazo (barra de SLA) e prioridade
@@ -13,7 +15,9 @@ Chamados abertos em tempo real, paginado (5 por vez, com rotacao automatica entr
 - Abrir: `/plugins/painel/front/panel.php`
 
 ## Painel de Gestão
-Indicadores mensais de volumetria, resolutividade e SLA de atendimento, com navegacao por mes.
+<img width="1917" height="866" alt="Group 4" src="https://github.com/user-attachments/assets/09dc75a3-4ac1-4e5e-950a-583a5566932e" />
+
+- Indicadores mensais de volumetria, resolutividade e SLA de atendimento, com navegacao por mes.
 - KPIs do periodo: chamados por criticidade, total, resolvidos, media diaria e variacao vs. mes anterior
 - Volumetria: abertos vs. resolvidos por criticidade
 - Taxa de resolutividade e chamados atendidos dentro do SLA, por criticidade (gauges)
@@ -22,6 +26,7 @@ Indicadores mensais de volumetria, resolutividade e SLA de atendimento, com nave
 - Abrir: `/plugins/painel/front/gestao.php`
 
 ## Configuracao (comum aos dois paineis)
+<img width="1623" height="462" alt="Group 1" src="https://github.com/user-attachments/assets/5a410d06-951d-498e-bc2d-d3b1cae8114e" />
 - Escolha de entidades e status exibidos
 - SLA de primeiro atendimento por prioridade, tema (claro/escuro), som e intervalo de atualizacao
 
