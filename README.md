@@ -3,26 +3,51 @@
 Dois paineis em tela cheia para exibicao em TV/monitor na sala de TI, compativeis
 com GLPI 10 e sem dependencias de CDN (HTML + CSS + JavaScript puro).
 
-## Painel de Chamados
-<img width="1912" height="859" alt="Group 3" src="https://github.com/user-attachments/assets/61039bd7-7d48-4a70-adbd-ee67adb605fb" />
+## Design
 
-- Chamados abertos em tempo real, paginado (5 por vez, com rotacao automatica entre paginas).
-- Contador de chamados abertos + chamados de hoje (com seta hoje vs. ontem)
-- Relogio em tempo real
-- Tabela de chamados: ID, status, titulo, tecnico(s), requerente(s), localizacao, prazo (barra de SLA) e prioridade
-- Alerta sonoro ao entrar chamado novo (som gerado via navegador, sem arquivo externo)
-- Atualizacao suave a cada X segundos (a pagina nao recarrega)
+Os dois paineis seguem o mesmo sistema visual, pensado para TV: one-page, sem scroll,
+legivel a distancia e sem cara de template.
+
+- **Paleta 60/30/10**: 60% base (fundo grafite), 30% superficies, linhas e texto de apoio,
+  10% um unico acento (verde-limao no tema escuro, azul no claro). Laranja fica reservado
+  para alertas. As cores de prioridade do GLPI aparecem so como marcadores pequenos.
+- **Tipografia**: numeros em fonte condensada (Bahnschrift / DIN / Roboto Condensed),
+  texto em Segoe UI / system-ui. Nada carregado de CDN.
+- **Leis de UX aplicadas**: Von Restorff (um unico destaque por tela), Hick e Miller
+  (poucos blocos, listas de no maximo 7 itens), posicao serial e pico-final (o mais
+  importante no inicio e no fim da leitura), Doherty (barras de ciclo de atualizacao e
+  transicoes curtas), Zeigarnik (pendentes com barra incompleta), Tesler (metas e
+  calculos de SLA feitos pelo sistema), Fitts e Jakob (botoes grandes, navegacao por setas),
+  proximidade e estetica-usabilidade.
+- **Animacoes** (inspiradas em React Bits / 21st.dev, reescritas em JS puro): contadores
+  animados, entrada escalonada dos blocos e linha do grafico que se desenha. Respeita
+  `prefers-reduced-motion`.
+- Tema claro e escuro, escolhido na configuracao.
+
+## Painel de Chamados
+<!-- TODO: substituir pelo print do novo design -->
+
+- Topo com relogio (com segundos), data e status "Ao vivo" / "Sem conexao"; barra fina mostra o tempo ate a proxima atualizacao
+- Contadores: **Abertos agora** (destaque), abertos hoje (vs. ontem), pendentes, atendimento planejado e abertos no mes
+- Fila de chamados paginada (5 por vez, rotacao automatica a cada 8s), com indicador de pagina e barra de rotacao
+- Colunas configuraveis: ID, status, titulo, categoria, tecnico(s), requerente(s), localizacao e prioridade
+- Faixa lateral na cor da prioridade do GLPI; localizacao, tecnico e requerente aparecem por extenso (quebram linha, sem abreviar)
+- SLA de primeiro atendimento por chamado: barra + tempo restante, atraso (`+9min`) ou tempo de atendimento (`em 12min`); linha amarela perto do prazo e laranja quando expirado
+- Alerta sonoro e por voz ao entrar chamado novo (gerado no navegador, sem arquivo externo)
+- Estado vazio "Fila zerada" quando nao ha chamados
 - Abrir: `/plugins/painel/front/panel.php`
 
 ## Painel de Gestão
-<img width="1917" height="866" alt="Group 4" src="https://github.com/user-attachments/assets/09dc75a3-4ac1-4e5e-950a-583a5566932e" />
+<!-- TODO: substituir pelo print do novo design -->
 
-- Indicadores mensais de volumetria, resolutividade e SLA de atendimento, com navegacao por mes.
-- KPIs do periodo: chamados por criticidade, total, resolvidos, media diaria e variacao vs. mes anterior
-- Volumetria: abertos vs. resolvidos por criticidade
-- Taxa de resolutividade e chamados atendidos dentro do SLA, por criticidade (gauges)
-- Cores de prioridade sincronizadas com as configuradas no GLPI (mesma fonte do Painel de Chamados)
-- Auto-refresh a cada 10s, mas só enquanto o mes exibido for o mes atual (meses passados nao mudam mais)
+- Indicadores mensais com navegacao por mes (botoes ou setas do teclado; `Home` volta ao mes atual)
+- **Total do mes** em destaque, variacao vs. mes anterior, media diaria e divisao Alta / Media / Baixa
+- Resolvidos, eficiencia e pendentes do mes
+- **SLA geral** de primeiro atendimento (fica laranja abaixo de 80%)
+- Grafico de ritmo diario: abertos x resolvidos no mes
+- Matriz por criticidade: taxa de resolucao e SLA de 1o atendimento, com a meta de cada uma (15 min / 30 min / 1 h)
+- Ranking de tecnicos: chamados atribuidos e resolvidos no mes (ate 7, demais agrupados)
+- Auto-refresh a cada 10s, so enquanto o mes exibido for o mes atual
 - Abrir: `/plugins/painel/front/gestao.php`
 
 ## Configuracao (comum aos dois paineis)
