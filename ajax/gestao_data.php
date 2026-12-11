@@ -238,7 +238,37 @@ if ($res) {
     }
 }
 
+// ---- 6) Chamados atendidos por tecnico (atribuidos no mes) ----
+// Tecnico = usuario vinculado ao chamado como "atribuido" (glpi_tickets_users.type = 2).
+$tecnicos = [];
+$res = $DB->query("
+    SELECT
+        u.id,
+        TRIM(CONCAT(COALESCE(u.firstname, ''), ' ', COALESCE(u.realname, ''))) AS nome,
+        u.name AS login,
+        COUNT(DISTINCT t.id) AS total,
+        COUNT(DISTINCT CASE WHEN t.status IN (5, 6) THEN t.id END) AS resolvidos
+    FROM glpi_tickets t
+    INNER JOIN glpi_tickets_users tu ON tu.tickets_id = t.id AND tu.type = 2
+    INNER JOIN glpi_users u ON u.id = tu.users_id
+    WHERE t.is_deleted = 0
+      AND t.entities_id IN ($ent_in)
+      AND t.date BETWEEN '$from' AND '$to'
+    GROUP BY u.id, nome, login
+    ORDER BY total DESC, nome ASC
+");
+if ($res) {
+    while ($row = $DB->fetchAssoc($res)) {
+        $tecnicos[] = [
+            'name'       => $row['nome'] !== '' ? $row['nome'] : $row['login'],
+            'total'      => (int) $row['total'],
+            'resolvidos' => (int) $row['resolvidos'],
+        ];
+    }
+}
+
 echo json_encode([
+    'tecnicos'       => $tecnicos,
     'month'          => $month,
     'from'           => $from,
     'to'             => $to,
